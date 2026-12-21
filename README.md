@@ -57,7 +57,7 @@ turned on for each one.
 
 A pane never receives its own keys back even if it has mirror on as well.
 
-All keys pressed are sent to every mirror target.
+All keys pressed are sent to every mirror target, except when typing a message.
 
 ### Keep awake
 
@@ -67,7 +67,7 @@ resets. The toon does not move.
 
 ### Settings
 
-The settings panel has two sections.
+The settings panel has three sections.
 
 - Hotkeys: keys assigned to game actions, such as WASD for movement. Assignments apply to every pane and are saved in
   `keys.json`. The game's default keys keep working.
@@ -75,6 +75,24 @@ The settings panel has two sections.
   - Hide exit button: hides the game's red exit button in every pane.
   - Hide chat history button: hides the game's History button next to Speed Chat in every pane.
   - Open new conversations: see [Messages](#messages).
+  - Open chat with Enter: Enter opens chat. Useful with WASD movement, since those letters no longer open it.
+  - Toggle sprint: a press of Shift turns sprint on or off, instead of holding Shift to sprint. Holding Shift to type
+    a capital letter does not toggle it.
+  - Speed Chat size: sets the size of the Speed Chat menu in every pane. Large is the game's default size.
+- Cog details, saved in `settings.json`: shows a card with a Cog's name, level and/or health above the Gag Menu while
+  choosing a gag. Useful for tall Cogs, whose own nametags can be off the top of the screen.
+
+  | Choice | Values | Default | `settings.json` |
+  |---|---|---|---|
+  | Show Cog details in battle | Shows the cards. | on | `show_cog_details` |
+  | Name, Level, Health | Lines shown on the card. With all off, no card is shown. | on | `cog_details_name`, `cog_details_level`, `cog_details_health` |
+  | Hide original nametags | Hides each Cog's own nametag while the cards show. Speech still shows. | off | `cog_details_hide_nametags` |
+  | Color | Dark (white text), Light, Cream (black text), Blue (yellow text). | Dark | `cog_details_card`: `dark`, `light`, `cream`, `blue` |
+  | Opacity | 0–100%. At 0 only the text is shown. | 60% | `cog_details_opacity`: 0 to 100 |
+  | Text size | Small, Medium, Large. | Medium | `cog_details_size`: `small`, `medium`, `large` |
+  | Corners | Square, Rounded. | Square | `cog_details_corners`: `square`, `rounded` |
+
+  Any other value in `settings.json` is read as the default.
 
 ### Volume
 
@@ -89,7 +107,7 @@ Stored in `%LOCALAPPDATA%\tta-multiclient`:
 |---|---|
 | `window.json` | Window position, open panes and volume. |
 | `keys.json` | Hotkey assignments. |
-| `settings.json` | Options. |
+| `settings.json` | Options and Cog details. |
 | `conversations.json` | Messenger chats: toon, friend, open, unread count. |
 | `conversations\<toon id>-<friend id>.jsonl` | A chat's last 500 messages, in JSON Lines. |
 | `profiles\slot1` to `profiles\slot4` | Browser profiles. Deleting one signs that slot out. |
